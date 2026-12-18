@@ -36,11 +36,13 @@ lazy val root = (project in file("."))
     scalacOptions += "-Wconf:cat=unused-imports&src=html/.*:s",
     libraryDependencySchemes += "org.scala-lang.modules" %% "scala-xml"     % VersionScheme.Always,
     libraryDependencies ++= AppDependencies(),
-    excludeDependencies += ExclusionRule("org.lz4", "lz4-java"),
-    dependencyOverrides += "commons-codec"                % "commons-codec" % "1.16.0",
+    dependencyOverrides += "commons-codec"                % "commons-codec" % "1.23.0",
     retrieveManaged := true
   )
   .disablePlugins(JUnitXmlReportPlugin)
+excludeDependencies ++= Seq(
+  ExclusionRule("com.rabbitmq", "amqp-client")
+)
 
 lazy val testSettings: Seq[Def.Setting[_]] = Seq(
   fork := true,
